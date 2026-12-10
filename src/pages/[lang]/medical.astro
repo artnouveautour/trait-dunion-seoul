@@ -25,6 +25,26 @@ const m = t.medical;
             </div>
             <div class="svc-detail open always-open">
                 <div class="svc-detail-inner">
+                    <h2 class="med-h2">{m.areasTitle}</h2>
+                    {m.areas.map((a, i) => (
+                        <figure class={`med-area ${i % 2 ? 'rev' : ''}`}>
+                            <img src={a.img} alt={a.title} loading="lazy" />
+                            <figcaption>
+                                <h3>{a.title}</h3>
+                                <p>{a.body}</p>
+                                <ul>{a.points.map((p) => <li>{p}</li>)}</ul>
+                                <small>{a.credit}</small>
+                            </figcaption>
+                        </figure>
+                    ))}
+
+                    <h2 class="med-h2">{m.journeyTitle}</h2>
+                    <ol class="med-journey">
+                        {m.journey.map((s) => (
+                            <li><span class="med-when">{s.when}</span><strong>{s.title}</strong><p>{s.text}</p></li>
+                        ))}
+                    </ol>
+
                     <h4>{m.whatWeDo}</h4>
                     <ul>{m.whatWeDoList.map((x) => <li>{x}</li>)}</ul>
                     <h4>{m.whatWeDont}</h4>

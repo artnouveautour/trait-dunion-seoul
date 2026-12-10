@@ -52,6 +52,10 @@ export type IntlText = {
     whatWeDont: string; whatWeDontList: string[];
     before: string; beforeList: string[];
     note: string;
+    areasTitle: string;
+    areas: { img: string; credit: string; title: string; body: string; points: string[] }[];
+    journeyTitle: string;
+    journey: { when: string; title: string; text: string }[];
   };
   paris?: { name: string; sub: string; desc: string; features: string[]; price: string };
   quote: string; // "Sur devis"
@@ -81,7 +85,7 @@ export const T: Record<Lang, IntlText> = {
     footer: {
       tagline: 'Tailor-made trips to Korea, with interpreting and accompaniment — by a team with 25 years of Korean–French interpreting experience.',
       services: 'Services', info: 'Information',
-      credit: 'Photos: Wikimedia Commons — Brady Bellini (CC0), Basile Morin (CC BY-SA 4.0).',
+      credit: 'Photos: Wikimedia Commons — Brady Bellini (CC0), Basile Morin, kallerna, Christian Bolz (CC BY-SA 4.0), IR Studio (KOGL Type 1).',
     },
     home: {
       title: "Trait d'Union Séoul — Tailor-made trips to Korea, with an interpreter at your side",
@@ -173,6 +177,42 @@ export const T: Record<Lang, IntlText> = {
         'Check what your travel or health insurance covers',
       ],
       note: 'Pricing is on request and depends on the number of hours or days of interpreting and accompaniment.',
+      areasTitle: 'Where we can help',
+      areas: [
+        {
+          img: '/images/seoul/garosugil.jpg', credit: 'Sinsa-dong, Seoul — IR Studio (KOGL Type 1)',
+          title: 'Dermatology and skin care',
+          body: 'Laser treatments, skin boosters, acne and pigmentation care: much of Seoul’s dermatology happens in Gangnam and Sinsa, often in short appointments booked back to back. A consultation moves fast and uses a lot of technical vocabulary — this is where an interpreter makes the biggest difference.',
+          points: ['We interpret your consultation word for word, including the questions you want to ask', 'We go through the treatment plan and the price list with you before you sign', 'We translate the home-care instructions and product names'],
+        },
+        {
+          img: '/images/seoul/gangnam.jpg', credit: 'Gangnam, Seoul — kallerna (CC BY-SA 4.0)',
+          title: 'Plastic and aesthetic surgery',
+          body: 'For surgery, understanding matters even more: the procedure, the risks, the anaesthesia, the recovery and the follow-up visits. We are at your side on consultation day, on the day of the operation and at the check-ups, so nothing important is lost in translation.',
+          points: ['Consultation and second-opinion visits at the clinics you have chosen', 'Consent forms and the surgeon’s explanations translated before you sign', 'Follow-up visits, stitch removal and the pharmacy', 'A written summary of your aftercare in your language'],
+        },
+        {
+          img: '/images/seoul/cheonggyecheon.jpg', credit: 'Cheonggyecheon, Seoul — Basile Morin (CC BY-SA 4.0)',
+          title: 'Health check-ups',
+          body: 'Many Korean hospitals offer comprehensive check-up programmes for international visitors, done in a single morning. Results are usually given in Korean or English medical language — we help you understand them and take them home in a form your own doctor can read.',
+          points: ['Interpreting during the check-up and the results consultation', 'Translation of the results summary', 'Help booking any follow-up appointment'],
+        },
+        {
+          img: '/images/seoul/seoulforest.jpg', credit: 'Seoul Forest — Christian Bolz (CC BY-SA 4.0)',
+          title: 'A calm stay around your treatment',
+          body: 'Recovery goes better when the rest of the trip is simple. We help you choose a place to stay close to your clinic, plan short, quiet outings for the days you feel well — a park, a gallery, a café — and keep the busy sightseeing for before the treatment.',
+          points: ['Accommodation near your clinic, booked in your name', 'Taxi, pharmacy and convenience-store help', 'Gentle outings on good days; shopping for skincare in Myeongdong when you are ready'],
+        },
+      ],
+      journeyTitle: 'Your journey, step by step',
+      journey: [
+        { when: 'Before you leave', title: 'Preparation', text: 'You tell us which clinic you have chosen and what you plan to have done. We help you read their documents and prepare your questions, and plan your dates with enough recovery time.' },
+        { when: 'Day 1', title: 'Arrival', text: 'Settling in near your clinic. We explain transport, payment apps and the neighbourhood.' },
+        { when: 'Day 2', title: 'Consultation', text: 'We interpret the consultation and go through the quote and consent forms with you. You decide — there is no pressure from us, because we receive nothing from the clinic.' },
+        { when: 'Treatment day', title: 'Treatment', text: 'We accompany you to the clinic and stay until you are ready to go back to your accommodation.' },
+        { when: 'Recovery', title: 'Follow-up', text: 'Check-up visits, the pharmacy, and gentle outings when you feel like it.' },
+        { when: 'After you return', title: 'Back home', text: 'A translated summary of your treatment and aftercare to share with your own doctor.' },
+      ],
     },
     quote: 'On request', more: 'Learn more', ask: 'Get a quote',
     faqTitle: 'Frequently asked questions',
@@ -208,7 +248,7 @@ export const T: Record<Lang, IntlText> = {
     footer: {
       tagline: 'Voyages sur mesure en Corée, interprétariat et accompagnement — par une équipe forte de 25 ans d’interprétariat coréen-français.',
       services: 'Services', info: 'Informations',
-      credit: 'Photos : Wikimedia Commons — Brady Bellini (CC0), Basile Morin (CC BY-SA 4.0).',
+      credit: 'Photos : Wikimedia Commons — Brady Bellini (CC0), Basile Morin, kallerna, Christian Bolz (CC BY-SA 4.0), IR Studio (KOGL Type 1).',
     },
     home: {
       title: "Trait d'Union Séoul — Voyages sur mesure en Corée, avec un interprète à vos côtés",
@@ -300,6 +340,42 @@ export const T: Record<Lang, IntlText> = {
         'Vérifiez ce que couvre votre assurance voyage ou santé',
       ],
       note: 'Tarif sur devis, selon le nombre d’heures ou de jours d’interprétariat et d’accompagnement.',
+      areasTitle: 'Nos domaines d’accompagnement',
+      areas: [
+        {
+          img: '/images/seoul/garosugil.jpg', credit: 'Sinsa-dong, Séoul — IR Studio (KOGL Type 1)',
+          title: 'Dermatologie et soins de la peau',
+          body: 'Lasers, skin boosters, traitement de l’acné et des taches : une grande partie de la dermatologie séoulaise se concentre à Gangnam et Sinsa, avec des rendez-vous courts qui s’enchaînent. La consultation va vite et le vocabulaire est technique — c’est là qu’un interprète change tout.',
+          points: ['Interprétation intégrale de la consultation, y compris les questions que vous voulez poser', 'Relecture avec vous du plan de traitement et des tarifs avant de signer', 'Traduction des consignes de soins à domicile et des noms de produits'],
+        },
+        {
+          img: '/images/seoul/gangnam.jpg', credit: 'Gangnam, Séoul — kallerna (CC BY-SA 4.0)',
+          title: 'Chirurgie plastique et esthétique',
+          body: 'Pour une intervention chirurgicale, bien comprendre compte encore davantage : l’acte, les risques, l’anesthésie, la convalescence, les visites de contrôle. Nous sommes à vos côtés le jour de la consultation, le jour de l’intervention et lors des contrôles, pour que rien d’important ne se perde.',
+          points: ['Consultations et deuxièmes avis dans les cliniques que vous avez choisies', 'Formulaires de consentement et explications du chirurgien traduits avant signature', 'Visites de contrôle, retrait des fils, pharmacie', 'Un récapitulatif écrit de vos soins post-opératoires en français'],
+        },
+        {
+          img: '/images/seoul/cheonggyecheon.jpg', credit: 'Cheonggyecheon, Séoul — Basile Morin (CC BY-SA 4.0)',
+          title: 'Bilans de santé',
+          body: 'De nombreux hôpitaux coréens proposent aux visiteurs étrangers des bilans de santé complets, réalisés en une matinée. Les résultats sont généralement rédigés en coréen ou en anglais médical : nous vous aidons à les comprendre et à les rapporter sous une forme lisible par votre médecin traitant.',
+          points: ['Interprétation pendant le bilan et la consultation des résultats', 'Traduction de la synthèse des résultats', 'Aide pour prendre un éventuel rendez-vous de suivi'],
+        },
+        {
+          img: '/images/seoul/seoulforest.jpg', credit: 'Seoul Forest — Christian Bolz (CC BY-SA 4.0)',
+          title: 'Un séjour serein autour de vos soins',
+          body: 'La convalescence se passe mieux quand le reste du voyage est simple. Nous vous aidons à choisir un hébergement proche de votre clinique, à prévoir des sorties courtes et calmes les bons jours — un parc, une galerie, un café — et à garder les grandes visites pour avant les soins.',
+          points: ['Hébergement proche de la clinique, réservé à votre nom', 'Aide pour les taxis, la pharmacie, les supérettes', 'Sorties douces les bons jours ; shopping cosmétique à Myeongdong quand vous êtes prêt(e)'],
+        },
+      ],
+      journeyTitle: 'Votre parcours, étape par étape',
+      journey: [
+        { when: 'Avant le départ', title: 'Préparation', text: 'Vous nous indiquez la clinique choisie et les soins prévus. Nous vous aidons à lire leurs documents, à préparer vos questions et à fixer des dates avec assez de temps de récupération.' },
+        { when: 'Jour 1', title: 'Arrivée', text: 'Installation près de la clinique. Nous vous expliquons les transports, les applis de paiement et le quartier.' },
+        { when: 'Jour 2', title: 'Consultation', text: 'Nous interprétons la consultation et relisons avec vous le devis et les formulaires. Vous décidez librement : nous ne touchons rien de la clinique.' },
+        { when: 'Jour J', title: 'Les soins', text: 'Nous vous accompagnons à la clinique et restons jusqu’à ce que vous puissiez rentrer à votre hébergement.' },
+        { when: 'Convalescence', title: 'Suivi', text: 'Visites de contrôle, pharmacie, et sorties douces quand vous en avez envie.' },
+        { when: 'Au retour', title: 'Chez vous', text: 'Un récapitulatif traduit de vos soins et consignes, à transmettre à votre médecin.' },
+      ],
     },
     paris: {
       name: 'Interprétariat coréen-français à Paris',
@@ -342,7 +418,7 @@ export const T: Record<Lang, IntlText> = {
     footer: {
       tagline: 'Viajes a medida a Corea, con intérprete y acompañamiento — de un equipo con 25 años de experiencia en interpretación coreano-francés.',
       services: 'Servicios', info: 'Información',
-      credit: 'Fotos: Wikimedia Commons — Brady Bellini (CC0), Basile Morin (CC BY-SA 4.0).',
+      credit: 'Fotos: Wikimedia Commons — Brady Bellini (CC0), Basile Morin, kallerna, Christian Bolz (CC BY-SA 4.0), IR Studio (KOGL Type 1).',
     },
     home: {
       title: "Trait d'Union Séoul — Viajes a medida a Corea, con un intérprete a tu lado",
@@ -434,6 +510,42 @@ export const T: Record<Lang, IntlText> = {
         'Comprueba qué cubre tu seguro de viaje o de salud',
       ],
       note: 'Presupuesto a medida, según las horas o días de interpretación y acompañamiento.',
+      areasTitle: 'En qué te acompañamos',
+      areas: [
+        {
+          img: '/images/seoul/garosugil.jpg', credit: 'Sinsa-dong, Seúl — IR Studio (KOGL Type 1)',
+          title: 'Dermatología y cuidado de la piel',
+          body: 'Láser, skin boosters, tratamientos para el acné y las manchas: buena parte de la dermatología de Seúl se concentra en Gangnam y Sinsa, con citas cortas una tras otra. La consulta va rápido y el vocabulario es técnico; ahí es donde un intérprete marca la diferencia.',
+          points: ['Interpretamos toda la consulta, incluidas las preguntas que quieras hacer', 'Revisamos contigo el plan de tratamiento y los precios antes de firmar', 'Traducimos las indicaciones de cuidado en casa y los nombres de los productos'],
+        },
+        {
+          img: '/images/seoul/gangnam.jpg', credit: 'Gangnam, Seúl — kallerna (CC BY-SA 4.0)',
+          title: 'Cirugía plástica y estética',
+          body: 'En una cirugía, entenderlo todo importa aún más: el procedimiento, los riesgos, la anestesia, la recuperación y las revisiones. Estamos a tu lado el día de la consulta, el día de la operación y en los controles, para que no se pierda nada importante.',
+          points: ['Consultas y segundas opiniones en las clínicas que tú elijas', 'Consentimientos y explicaciones del cirujano traducidos antes de firmar', 'Revisiones, retirada de puntos y farmacia', 'Un resumen por escrito de tus cuidados posoperatorios en español'],
+        },
+        {
+          img: '/images/seoul/cheonggyecheon.jpg', credit: 'Cheonggyecheon, Seúl — Basile Morin (CC BY-SA 4.0)',
+          title: 'Chequeos médicos',
+          body: 'Muchos hospitales coreanos ofrecen a los visitantes extranjeros chequeos completos que se hacen en una sola mañana. Los resultados suelen estar en coreano o en inglés médico: te ayudamos a entenderlos y a llevártelos en una forma que tu médico pueda leer.',
+          points: ['Interpretación durante el chequeo y la consulta de resultados', 'Traducción del resumen de resultados', 'Ayuda para pedir una cita de seguimiento si hace falta'],
+        },
+        {
+          img: '/images/seoul/seoulforest.jpg', credit: 'Seoul Forest — Christian Bolz (CC BY-SA 4.0)',
+          title: 'Una estancia tranquila en torno a tu tratamiento',
+          body: 'La recuperación va mejor cuando el resto del viaje es sencillo. Te ayudamos a elegir alojamiento cerca de tu clínica, a planear salidas cortas y tranquilas los días buenos —un parque, una galería, un café— y a dejar las visitas intensas para antes del tratamiento.',
+          points: ['Alojamiento cerca de la clínica, reservado a tu nombre', 'Ayuda con taxis, farmacia y tiendas de conveniencia', 'Salidas suaves los días buenos; compras de cosmética en Myeongdong cuando te apetezca'],
+        },
+      ],
+      journeyTitle: 'Tu viaje, paso a paso',
+      journey: [
+        { when: 'Antes de salir', title: 'Preparación', text: 'Nos dices qué clínica has elegido y qué tratamiento tienes previsto. Te ayudamos a leer sus documentos, preparar tus preguntas y fijar fechas con tiempo suficiente de recuperación.' },
+        { when: 'Día 1', title: 'Llegada', text: 'Te instalas cerca de la clínica. Te explicamos el transporte, las aplicaciones de pago y el barrio.' },
+        { when: 'Día 2', title: 'Consulta', text: 'Interpretamos la consulta y revisamos contigo el presupuesto y los consentimientos. Tú decides con libertad: no recibimos nada de la clínica.' },
+        { when: 'Día del tratamiento', title: 'Tratamiento', text: 'Te acompañamos a la clínica y nos quedamos hasta que puedas volver a tu alojamiento.' },
+        { when: 'Recuperación', title: 'Seguimiento', text: 'Revisiones, farmacia y salidas tranquilas cuando te apetezca.' },
+        { when: 'Al volver', title: 'En casa', text: 'Un resumen traducido de tu tratamiento y tus cuidados para tu médico.' },
+      ],
     },
     quote: 'A consultar', more: 'Más información', ask: 'Pedir presupuesto',
     faqTitle: 'Preguntas frecuentes',

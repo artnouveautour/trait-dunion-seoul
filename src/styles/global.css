@@ -2445,3 +2445,23 @@ em { font-style: normal; font-weight: 700; color: var(--gold); }
     .guides-strip, .guides-page, .faq-intl { padding:4rem 1.5rem; }
     .guides-page { padding-top:8rem; }
 }
+
+/* 의료관광 상세 */
+.med-h2 { font-family:'Cormorant Garamond', serif; font-weight:400; font-size:2rem; margin:3rem 0 1.5rem; }
+.med-area { display:grid; grid-template-columns:1fr 1.1fr; gap:2rem; align-items:center; margin:0 0 2.8rem; }
+.med-area.rev img { order:2; }
+.med-area img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; box-shadow:0 12px 36px rgba(26,34,56,0.12); }
+.med-area h3 { font-size:1.25rem; font-weight:500; margin:0 0 0.7rem; }
+.med-area p { line-height:1.8; margin:0 0 0.8rem; }
+.med-area ul { margin:0 0 0.6rem; padding-left:1.1rem; line-height:1.8; }
+.med-area small { font-size:0.68rem; color:rgba(26,34,56,0.45); }
+.med-journey { list-style:none; padding:0; margin:0 0 2.5rem; border-left:1px solid var(--gold); }
+.med-journey li { position:relative; padding:0 0 1.4rem 1.6rem; }
+.med-journey li::before { content:''; position:absolute; left:-5px; top:0.35rem; width:9px; height:9px; border-radius:50%; background:var(--gold); }
+.med-when { display:block; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); }
+.med-journey strong { font-weight:500; }
+.med-journey p { margin:0.3rem 0 0; line-height:1.7; color:rgba(26,34,56,0.8); }
+@media (max-width: 800px) {
+    .med-area { grid-template-columns:1fr; gap:1rem; }
+    .med-area.rev img { order:0; }
+}
