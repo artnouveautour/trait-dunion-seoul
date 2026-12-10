@@ -23,3 +23,5 @@ pnpm-debug.log*
 
 # 로컬 dev tool
 .claude/
+
+marketing/instagram/reels/
