@@ -1,0 +1,182 @@
+---
+import Site from '../../layouts/Site.astro';
+import { T, LANGS, type Lang } from '../../i18n/intl';
+import { getBlogPosts } from '../../lib/blogFeed';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const base = `/${lang}`;
+const posts = (await getBlogPosts()).slice(0, 6);
+const cards = [
+  { ...t.korea.card, href: `${base}/korea/`, img: 'svc-img-bukchon', num: '01' },
+  { ...t.medical.card, href: `${base}/medical/`, img: 'svc-img-stream', num: '02' },
+];
+---
+<Site title={t.home.title} description={t.home.description} lang={lang} page="home">
+
+<section class="hero">
+    <div class="hero-text">
+        <div class="hero-eyebrow">{t.home.eyebrow}</div>
+        <h1>
+            {t.home.h1a}<br>
+            <span class="accent">{t.home.h1b}</span>
+        </h1>
+        <p class="lede">{t.home.lede}</p>
+        <div class="hero-cta-row">
+            <a href="#contact" class="btn-primary">{t.home.ctaPrimary}</a>
+            <a href="#services" class="btn-ghost">{t.home.ctaGhost}</a>
+        </div>
+    </div>
+    <div class="hero-art hero-art-seoul">
+        <div class="hero-art-frame"></div>
+        <div class="hero-art-frame-2"></div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="services-head reveal">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">Services</div>
+        <h2>{t.home.servicesTitle}</h2>
+        <p>{t.home.servicesIntro}</p>
+    </div>
+    <div class="services-grid">
+        {cards.map((c) => (
+            <div class="service-card reveal">
+                <div class={`svc-img ${c.img}`}></div>
+                <div class="svc-body">
+                    <div class="svc-num">— Service No. {c.num}</div>
+                    <h3 class="svc-title">{c.name}</h3>
+                    <div class="svc-title-fr">{c.sub}</div>
+                    <p class="svc-desc">{c.desc}</p>
+                    <ul class="svc-features">{c.features.map((f) => <li>{f}</li>)}</ul>
+                    <div class="svc-price-row">
+                        <div class="svc-price-inquire">{t.quote}</div>
+                        <a href="#contact" class="svc-link">{t.ask}</a>
+                    </div>
+                    <a href={c.href} class="svc-toggle">{t.more}</a>
+                </div>
+            </div>
+        ))}
+        {t.paris && (
+            <div class="service-card reveal">
+                <div class="svc-img svc-img-1"></div>
+                <div class="svc-body">
+                    <div class="svc-num">— Service No. 03</div>
+                    <h3 class="svc-title">{t.paris.name}</h3>
+                    <div class="svc-title-fr">{t.paris.sub}</div>
+                    <p class="svc-desc">{t.paris.desc}</p>
+                    <ul class="svc-features">{t.paris.features.map((f) => <li>{f}</li>)}</ul>
+                    <div class="svc-price-row">
+                        <div class="svc-price">{t.paris.price}</div>
+                        <a href="#contact" class="svc-link">{t.ask}</a>
+                    </div>
+                </div>
+            </div>
+        )}
+    </div>
+</section>
+
+<section class="about">
+    <div class="about-inner" style="max-width:860px; margin:0 auto;">
+        <div class="reveal">
+            <div class="section-eyebrow">{t.home.aboutEyebrow}</div>
+            <h2>{t.home.aboutTitle}</h2>
+            {t.home.about.map((p) => <p>{p}</p>)}
+        </div>
+    </div>
+</section>
+
+{posts.length > 0 && (
+<section class="guides-strip">
+    <div class="services-head reveal">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">Korea All In</div>
+        <h2>{t.home.guidesTitle}</h2>
+        <p>{t.home.guidesIntro}</p>
+        {t.guides.langNote && <p class="guides-lang-note">{t.guides.langNote}</p>}
+    </div>
+    <div class="guide-grid">
+        {posts.map((p) => (
+            <a class="guide-card reveal" href={p.url} target="_blank" rel="noopener" lang="en">
+                {p.image && <img src={p.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+                <div class="guide-card-body">
+                    <div class="guide-card-label">{p.labels.slice(0, 2).join(' · ')}</div>
+                    <h3>{p.title}</h3>
+                </div>
+            </a>
+        ))}
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+        <a href={`${base}/guides/`} class="btn-ghost">{t.home.guidesCta}</a>
+    </div>
+</section>
+)}
+
+<section class="faq-intl">
+    <div class="services-head reveal">
+        <h2>{t.faqTitle}</h2>
+    </div>
+    <div class="faq-intl-list">
+        {t.faq.map((f) => (
+            <details class="reveal"><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="contact-inner">
+        <div class="contact-left reveal">
+            <div class="section-eyebrow">{t.contact.eyebrow}</div>
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.intro}</p>
+            <div class="contact-info">
+                <div class="contact-info-row"><span>Email</span><span><a href="mailto:contact@traitdunionseoul.com">contact@traitdunionseoul.com</a></span></div>
+                <div class="contact-info-row"><span>Instagram</span><span><a href="https://www.instagram.com/traitdunionseoul/" target="_blank" rel="noopener">@traitdunionseoul</a></span></div>
+                <div class="contact-info-row"><span>{t.contact.responseLabel}</span><span>{t.contact.responseValue}</span></div>
+            </div>
+        </div>
+
+        <form class="form reveal" id="quoteForm" data-err-send={t.contact.errSend} data-err-net={t.contact.errNet}>
+            <input type="hidden" name="lang" value={lang}>
+            <div class="form-row two-col">
+                <div><label>{t.contact.name}</label><input type="text" name="name" required></div>
+                <div><label>{t.contact.email}</label><input type="email" name="email" required></div>
+            </div>
+            <div class="form-row two-col">
+                <div>
+                    <label>{t.contact.service}</label>
+                    <select name="service" required>
+                        <option value="">{t.contact.choose}</option>
+                        <option value="korea">{t.contact.optKorea}</option>
+                        <option value="medical">{t.contact.optMedical}</option>
+                        {t.paris && <option value="interpretation">{t.contact.optParis}</option>}
+                        <option value="other">{t.contact.optOther}</option>
+                    </select>
+                </div>
+                <div><label>{t.contact.people}</label><input type="number" name="people" min="1" max="30"></div>
+            </div>
+            <div class="form-row two-col">
+                <div><label>{t.contact.date}</label><input type="date" name="date"></div>
+                <div>
+                    <label>{t.contact.duration}</label>
+                    <select name="duration">
+                        <option value="">—</option>
+                        {t.contact.durOptions.map((o) => <option>{o}</option>)}
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <label>{t.contact.message}</label>
+                <textarea name="message" placeholder={t.contact.placeholder}></textarea>
+            </div>
+            <button type="submit" class="form-submit">{t.contact.submit}</button>
+            <p class="form-note">{t.contact.note}</p>
+            <div class="form-success" id="formSuccess">{t.contact.success}</div>
+        </form>
+    </div>
+</section>
+
+</Site>

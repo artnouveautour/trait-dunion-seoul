@@ -19,6 +19,9 @@ export const POST: APIRoute = async (ctx) => {
   const date = sanitizeText(body?.date, 12);
   const duration = sanitizeText(body?.duration, 30);
   const message = sanitizeText(body?.message, 4000);
+  const lang = ['en', 'fr', 'es'].includes(String(body?.lang)) ? String(body.lang) : 'ko';
+  // 외국어판 폼에서 오는 서비스
+  const INTL_LABEL: Record<string, string> = { korea: '한국 맞춤 여행', medical: '의료관광 통역·동행' };
 
   if (!name || !email) return badRequest('이름·이메일은 필수입니다.');
   if (!/^.+@.+\..+$/.test(email)) return badRequest('이메일 형식 오류');
@@ -49,7 +52,9 @@ export const POST: APIRoute = async (ctx) => {
     kakao,
     people,
     service: mapped,
-    serviceLabel: SERVICE_LABELS[mapped] + (service === 'combo' ? ' (통역+가이딩 결합)' : ''),
+    serviceLabel:
+      (INTL_LABEL[service] || SERVICE_LABELS[mapped] + (service === 'combo' ? ' (통역+가이딩 결합)' : '')) +
+      (lang !== 'ko' ? ` [${lang.toUpperCase()}]` : ''),
     date,
     duration,
     message,
@@ -71,7 +76,8 @@ export const POST: APIRoute = async (ctx) => {
       const tpl = adminNotifyNewBooking(booking, adminUrl);
       await sendEmail(env, { to: env.ADMIN_EMAIL, subject: tpl.subject, html: tpl.html, text: tpl.text });
     } catch { /* swallow */ }
-    try {
+    // 한국어 자동 회신은 한국어판 손님에게만 (외국어 손님은 운영자가 직접 답장)
+    if (lang === 'ko') try {
       const tpl = customerAutoReplyEmail(booking, customerUrl);
       await sendEmail(env, { to: booking.email, subject: tpl.subject, html: tpl.html, text: tpl.text });
     } catch { /* swallow */ }

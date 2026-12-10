@@ -1,0 +1,40 @@
+---
+import Site from '../../layouts/Site.astro';
+import { T, LANGS, type Lang } from '../../i18n/intl';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const m = t.medical;
+---
+<Site title={m.title} description={m.description} lang={lang} page="medical" ogImagePath="/images/seoul/cheonggyecheon.jpg">
+<section class="service-page">
+    <div class="service-card reveal">
+        <div class="svc-img svc-img-stream"></div>
+        <div class="svc-body">
+            <div class="svc-num">— Service No. 02</div>
+            <h1 class="svc-title">{m.card.name}</h1>
+            <div class="svc-title-fr">{m.card.sub}</div>
+            <p class="svc-desc">{m.card.desc}</p>
+            <ul class="svc-features">{m.card.features.map((f) => <li>{f}</li>)}</ul>
+            <div class="svc-price-row">
+                <div class="svc-price-inquire">{t.quote}</div>
+                <a href={`/${lang}/#contact`} class="svc-link">{t.ask}</a>
+            </div>
+            <div class="svc-detail open always-open">
+                <div class="svc-detail-inner">
+                    <h4>{m.whatWeDo}</h4>
+                    <ul>{m.whatWeDoList.map((x) => <li>{x}</li>)}</ul>
+                    <h4>{m.whatWeDont}</h4>
+                    <ul class="x">{m.whatWeDontList.map((x) => <li>{x}</li>)}</ul>
+                    <h4>{m.before}</h4>
+                    <ul>{m.beforeList.map((x) => <li>{x}</li>)}</ul>
+                    <div class="svc-callout">{m.note}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</Site>

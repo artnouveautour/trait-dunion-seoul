@@ -2403,3 +2403,45 @@ em { font-style: normal; font-weight: 700; color: var(--gold); }
 .refs-title {
     font-size: 1.1rem !important;
 }
+/* ───────── 다국어 (EN/FR/ES) ───────── */
+.lang-switch { display:inline-flex; gap:0.15rem; align-items:center; border-left:1px solid rgba(26,34,56,0.18); padding-left:1.2rem; }
+.topbar nav .lang-switch a { font-size:0.7rem; letter-spacing:0.08em; padding:0.25rem 0.35rem; color:rgba(26,34,56,0.55); border-bottom:none; }
+.topbar nav .lang-switch a[aria-current="true"] { color:var(--ink); font-weight:600; border-bottom:1px solid var(--gold); padding-bottom:2px; }
+@media (max-width: 980px) {
+    .topbar nav { display:flex; gap:0; }
+    .topbar nav > a, .topbar nav > .nav-dropdown { display:none; }
+    .lang-switch { border-left:none; padding-left:0; }
+}
+.hero-art-seoul .hero-art-frame { background-image:url('/images/seoul/bukchon.jpg'); }
+.hero-art-seoul .hero-art-frame-2 { background-image:url('/images/seoul/palace.jpg'); }
+.svc-img-bukchon { background-image:url('/images/seoul/bukchon.jpg'); }
+.svc-img-palace { background-image:url('/images/seoul/palace.jpg'); }
+.svc-img-stream { background-image:url('/images/seoul/cheonggyecheon.jpg'); }
+.service-page h1.svc-title { font-size:inherit; margin:0; }
+.svc-detail-inner ol { padding-left:1.2rem; line-height:1.9; }
+
+.guides-strip, .guides-page, .faq-intl { padding:6rem 4rem; max-width:1280px; margin:0 auto; }
+.guides-page { padding-top:10rem; }
+.guides-page h1 { font-family:'Cormorant Garamond', serif; font-weight:400; font-size:clamp(2.2rem,4vw,3.4rem); margin:0.6rem 0 1rem; }
+.guides-lang-note { font-size:0.85rem; color:rgba(26,34,56,0.6); font-style:italic; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.8rem; margin-top:2.5rem; }
+.guide-card { display:flex; flex-direction:column; background:#fff; text-decoration:none; color:var(--ink); box-shadow:0 8px 30px rgba(26,34,56,0.07); transition:transform 0.3s, box-shadow 0.3s; }
+.guide-card:hover { transform:translateY(-4px); box-shadow:0 14px 40px rgba(26,34,56,0.13); }
+.guide-card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.guide-card-body { padding:1.3rem 1.4rem 1.5rem; display:flex; flex-direction:column; gap:0.5rem; flex:1; }
+.guide-card-label { font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); }
+.guide-card h3 { font-size:1.05rem; line-height:1.4; font-weight:500; margin:0; }
+.guide-card p { font-size:0.85rem; line-height:1.6; color:rgba(26,34,56,0.7); margin:0; }
+.guide-card-more { margin-top:auto; padding-top:0.6rem; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; }
+.guide-filters { display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-top:2rem; }
+.guide-filters button { background:none; border:1px solid rgba(26,34,56,0.2); padding:0.45rem 0.9rem; font-size:0.78rem; cursor:pointer; color:var(--ink); font-family:inherit; }
+.guide-filters button.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.faq-intl-list { max-width:820px; margin:2rem auto 0; }
+.faq-intl-list details { border-bottom:1px solid rgba(26,34,56,0.15); padding:1.1rem 0; }
+.faq-intl-list summary { cursor:pointer; font-size:1.02rem; font-weight:500; }
+.faq-intl-list p { margin:0.8rem 0 0; line-height:1.75; color:rgba(26,34,56,0.8); }
+.footer-credit { font-size:0.72rem; color:rgba(245,240,232,0.5); margin:1.5rem 0 0; }
+@media (max-width: 700px) {
+    .guides-strip, .guides-page, .faq-intl { padding:4rem 1.5rem; }
+    .guides-page { padding-top:8rem; }
+}

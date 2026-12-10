@@ -1,0 +1,35 @@
+---
+import { T, LANGS, LANG_LABEL, type Lang } from '../i18n/intl';
+
+interface Props { lang: Lang; page: 'home' | 'korea' | 'medical' | 'guides' }
+const { lang, page } = Astro.props;
+const t = T[lang].nav;
+const base = `/${lang}`;
+const path = (l: string, p: string) => (p === 'home' ? `/${l}/` : `/${l}/${p}/`);
+---
+<header class="topbar" id="topbar">
+  <a href={`${base}/`} class="brand" style="display:flex; align-items:center; gap:0.8rem; text-decoration:none; color:var(--ink);">
+    <svg width="34" height="34" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#1a2238" stroke-width="0.8" opacity="0.4"/>
+      <line x1="8" y1="20" x2="32" y2="20" stroke="#b08d57" stroke-width="1.2"/>
+      <circle cx="13" cy="20" r="2" fill="#1a2238"/>
+      <circle cx="27" cy="20" r="2" fill="#4a5a4d"/>
+    </svg>
+    <div>
+      Trait d'Union <em>Séoul</em>
+      <span class="brand-sub">Séoul · Paris</span>
+    </div>
+  </a>
+  <nav>
+    <a href={`${base}/korea/`} aria-current={page === 'korea' ? 'page' : null}>{t.korea}</a>
+    <a href={`${base}/medical/`} aria-current={page === 'medical' ? 'page' : null}>{t.medical}</a>
+    <a href={`${base}/guides/`} aria-current={page === 'guides' ? 'page' : null}>{t.guides}</a>
+    <a href={`${base}/#contact`} class="cta-mini">{t.quote}</a>
+    <span class="lang-switch" aria-label="Language">
+      <a href="/" hreflang="ko" lang="ko">KO</a>
+      {LANGS.map((l) => (
+        <a href={path(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : null} title={LANG_LABEL[l]}>{l.toUpperCase()}</a>
+      ))}
+    </span>
+  </nav>
+</header>

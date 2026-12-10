@@ -1,18 +1,39 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import IntlHeader from '../components/IntlHeader.astro';
+import IntlFooter from '../components/IntlFooter.astro';
+import { LANGS, OG_LOCALE, type Lang } from '../i18n/intl';
 import '../styles/global.css';
 
+type Page = 'home' | 'korea' | 'medical' | 'guides';
 interface Props {
   title: string;
   description: string;
+  lang?: 'ko' | Lang;
+  page?: Page;
+  ogImagePath?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = 'ko', page = 'home', ogImagePath } = Astro.props;
+const intl = lang !== 'ko';
 
 const SITE_URL = 'https://traitdunionseoul.com';
 const canonicalURL = new URL(Astro.url.pathname, SITE_URL).href;
-const ogImage = new URL('/images/versailles/feature.jpg', SITE_URL).href;
+const ogImage = new URL(ogImagePath || (intl ? '/images/seoul/bukchon.jpg' : '/images/versailles/feature.jpg'), SITE_URL).href;
+const pagePath = (l: string) => (page === 'home' ? `/${l}/` : `/${l}/${page}/`);
+const alternates = intl
+  ? [
+      ...LANGS.map((l) => ({ hreflang: l, href: new URL(pagePath(l), SITE_URL).href })),
+      ...(page === 'home' ? [{ hreflang: 'ko', href: SITE_URL + '/' }] : []),
+      { hreflang: 'x-default', href: new URL(pagePath('en'), SITE_URL).href },
+    ]
+  : Astro.url.pathname === '/'
+    ? [
+        { hreflang: 'ko', href: SITE_URL + '/' },
+        ...LANGS.map((l) => ({ hreflang: l, href: `${SITE_URL}/${l}/` })),
+      ]
+    : [];
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -31,7 +52,7 @@ const jsonLd = JSON.stringify({
 });
 ---
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,6 +60,7 @@ const jsonLd = JSON.stringify({
 <meta name="description" content={description} />
 <meta name="naver-site-verification" content="72cbbfe2f48ba5133ec480250674b918261f997f" />
 <link rel="canonical" href={canonicalURL} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Trait d'Union Séoul" />
@@ -46,7 +68,7 @@ const jsonLd = JSON.stringify({
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content="ko_KR" />
+<meta property="og:locale" content={intl ? OG_LOCALE[lang as Lang] : 'ko_KR'} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
@@ -60,11 +82,11 @@ const jsonLd = JSON.stringify({
 </head>
 <body>
 
-<Header />
+{intl ? <IntlHeader lang={lang as Lang} page={page} /> : <Header />}
 
 <slot />
 
-<Footer />
+{intl ? <IntlFooter lang={lang as Lang} /> : <Footer />}
 
 <script is:inline>
   // scroll topbar
@@ -158,11 +180,11 @@ const jsonLd = JSON.stringify({
           if (success) success.classList.add('active');
           form.reset();
         } else {
-          alert('견적 요청 전송 실패: ' + (json.error || res.status) + '\n잠시 후 다시 시도하시거나 contact@traitdunionseoul.com 으로 직접 보내주세요.');
+          alert(form.dataset.errSend || ('견적 요청 전송 실패: ' + (json.error || res.status) + '\n잠시 후 다시 시도하시거나 contact@traitdunionseoul.com 으로 직접 보내주세요.'));
           if (btn) btn.disabled = false;
         }
       } catch (err) {
-        alert('네트워크 오류로 전송되지 않았습니다.\ncontact@traitdunionseoul.com 으로 직접 보내주세요.');
+        alert(form.dataset.errNet || '네트워크 오류로 전송되지 않았습니다.\ncontact@traitdunionseoul.com 으로 직접 보내주세요.');
         if (btn) btn.disabled = false;
       }
     });

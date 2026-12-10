@@ -1,0 +1,43 @@
+---
+import Site from '../../layouts/Site.astro';
+import { T, LANGS, type Lang } from '../../i18n/intl';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const k = t.korea;
+---
+<Site title={k.title} description={k.description} lang={lang} page="korea" ogImagePath="/images/seoul/palace.jpg">
+<section class="service-page">
+    <div class="service-card reveal">
+        <div class="svc-img svc-img-palace"></div>
+        <div class="svc-body">
+            <div class="svc-num">— Service No. 01</div>
+            <h1 class="svc-title">{k.card.name}</h1>
+            <div class="svc-title-fr">{k.card.sub}</div>
+            <p class="svc-desc">{k.card.desc}</p>
+            <ul class="svc-features">{k.card.features.map((f) => <li>{f}</li>)}</ul>
+            <div class="svc-price-row">
+                <div class="svc-price-inquire">{t.quote}</div>
+                <a href={`/${lang}/#contact`} class="svc-link">{t.ask}</a>
+            </div>
+            <div class="svc-detail open always-open">
+                <div class="svc-detail-inner">
+                    <h4>{k.forWhom}</h4>
+                    <ul>{k.forWhomList.map((x) => <li>{x}</li>)}</ul>
+                    <h4>{k.included}</h4>
+                    <ul>{k.includedList.map((x) => <li>{x}</li>)}</ul>
+                    <h4>{k.notIncluded}</h4>
+                    <ul class="x">{k.notIncludedList.map((x) => <li>{x}</li>)}</ul>
+                    <h4>{k.how}</h4>
+                    <ol>{k.howList.map((x) => <li>{x}</li>)}</ol>
+                    <div class="svc-callout">{k.note}</div>
+                    <p style="margin-top:1.5rem"><a href={`/${lang}/guides/`} class="svc-link">{t.nav.guides} →</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</Site>

@@ -1,0 +1,63 @@
+---
+import Site from '../../layouts/Site.astro';
+import { T, LANGS, type Lang } from '../../i18n/intl';
+import { getBlogPosts, groupByLabel } from '../../lib/blogFeed';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = T[lang];
+const g = t.guides;
+const posts = await getBlogPosts();
+const labels = groupByLabel(posts).slice(0, 14);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Site title={g.title} description={g.description} lang={lang} page="guides">
+<section class="guides-page">
+    <div class="services-head">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">{g.eyebrow}</div>
+        <h1>{g.h1}</h1>
+        <p>{g.intro}</p>
+        {g.langNote && <p class="guides-lang-note">{g.langNote}</p>}
+    </div>
+
+    {posts.length === 0 ? (
+        <p style="text-align:center">{g.empty} <a href="https://koreaallin.blogspot.com/">Korea All In</a></p>
+    ) : (
+        <>
+        <div class="guide-filters" id="guideFilters">
+            <button type="button" class="active" data-label="">All · {posts.length}</button>
+            {labels.map((l) => <button type="button" data-label={slug(l.label)}>{l.label} · {l.n}</button>)}
+        </div>
+        <div class="guide-grid">
+            {posts.map((p) => (
+                <a class="guide-card" href={p.url} target="_blank" rel="noopener" lang="en" data-labels={p.labels.map(slug).join(' ')}>
+                    {p.image && <img src={p.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+                    <div class="guide-card-body">
+                        <div class="guide-card-label">{p.labels.slice(0, 2).join(' · ')}</div>
+                        <h3>{p.title}</h3>
+                        <p>{p.excerpt}</p>
+                        <span class="guide-card-more">{g.read} →</span>
+                    </div>
+                </a>
+            ))}
+        </div>
+        </>
+    )}
+    <p style="text-align:center; margin-top:3rem"><a class="btn-ghost" href="https://koreaallin.blogspot.com/" target="_blank" rel="noopener">{g.all}</a></p>
+</section>
+<script is:inline>
+(function(){
+  var box = document.getElementById('guideFilters'); if (!box) return;
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x === b); });
+    var l = b.getAttribute('data-label');
+    document.querySelectorAll('.guide-card[data-labels]').forEach(function(c){
+      c.style.display = !l || (' ' + c.getAttribute('data-labels') + ' ').indexOf(' ' + l + ' ') >= 0 ? '' : 'none';
+    });
+  });
+})();
+</script>
+</Site>
