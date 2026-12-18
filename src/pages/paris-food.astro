@@ -1,0 +1,89 @@
+---
+import Site from '../layouts/Site.astro';
+import { POSTS, TISTORY } from '../data/tistory';
+
+// 세부 분류를 손님이 고르기 쉬운 큰 묶음으로
+const GROUP: Record<string, string> = {
+  '파인 다이닝': '파인 다이닝',
+  '전통': '프렌치·비스트로', '전통 비스트로': '프렌치·비스트로', '분위기': '프렌치·비스트로',
+  '스테이크': '프렌치·비스트로', '뷔페': '프렌치·비스트로', '크레페': '프렌치·비스트로',
+  '가성비': '가성비', '해산물': '해산물',
+  '한식': '한식', '일식': '아시아', '베트남': '아시아', '중식': '아시아', '이탈리안': '이탈리안',
+};
+const ORDER = ['프렌치·비스트로', '파인 다이닝', '가성비', '해산물', '한식', '아시아', '이탈리안'];
+const food = POSTS.filter((p) => p.cat === '맛집 탐방').map((p) => ({ ...p, group: GROUP[p.kind ?? ''] ?? '기타' }));
+const counts = ORDER.map((g) => ({ g, n: food.filter((p) => p.group === g).length })).filter((x) => x.n);
+const name = (t: string) => { const x = t.replace(/^파리\s*/, '').split(/\s*[—–]\s*/)[0]; return x.match(/^.*?\)/)?.[0] ?? x; };
+const hook = (t: string) => t.split(/\s*[—–]\s*/)[1] ?? '';
+---
+<Site
+  title="파리 맛집 36곳 — 메뉴·가격·예약 방법 | Trait d'Union Séoul"
+  description="파리 현지 공인 가이드가 고른 맛집 36곳. 비스트로, 미쉐린 1스타, 가성비 부이용, 해산물, 한식, 쌀국수·우동까지 메뉴·가격·예약 방법을 한곳에 모았습니다."
+>
+<section class="guides-page info-page">
+    <div class="services-head">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">Paris · Restaurants</div>
+        <h1>파리 <span class="it">맛집</span> {food.length}곳</h1>
+        <p>파리에서 손님들을 모시며 실제로 많이 묻는 곳들을 한 집씩 정리했습니다. 예약이 어려운 미쉐린 1스타부터 20유로 안팎의 부이용, 여행 중 국물이 그리울 때 찾는 한식당과 쌀국수집까지 — 글마다 메뉴, 가격대, 예약·웨이팅 요령과 찾아가는 길을 담았습니다.</p>
+    </div>
+
+    <div class="info-tips">
+        <div class="info-tip">
+            <h3>점심·저녁 시간이 따로 있어요</h3>
+            <p>대부분의 식당은 점심 12시~14시 반, 저녁 19시 반 이후에 주방을 엽니다. 그 사이에는 브라세리나 카페 말고는 식사가 어려워요. 인기 비스트로는 저녁 첫 타임(19시 전후)이 가장 잡기 쉽습니다.</p>
+        </div>
+        <div class="info-tip">
+            <h3>점심 「포뮐(formule)」을 노리세요</h3>
+            <p>전식+본식, 본식+후식을 묶은 점심 세트는 같은 식당의 저녁 코스보다 훨씬 저렴합니다. 미쉐린 식당도 점심이 입문하기 좋은 시간이에요.</p>
+        </div>
+        <div class="info-tip">
+            <h3>물과 팁</h3>
+            <p>수돗물은 「윈 카라프 도(une carafe d'eau)」라고 하면 무료로 나옵니다. 프랑스 식당 가격에는 봉사료가 포함되어 있어서 팁은 의무가 아니에요. 만족했다면 잔돈 정도를 남기면 됩니다.</p>
+        </div>
+    </div>
+
+    <div class="guide-filters" id="foodFilters">
+        <button type="button" class="active" data-g="">전체 · {food.length}</button>
+        {counts.map((c) => <button type="button" data-g={c.g}>{c.g} · {c.n}</button>)}
+    </div>
+
+    <div class="guide-grid">
+        {food.map((p) => (
+            <a class="guide-card info-card" href={`${TISTORY}/${p.id}`} target="_blank" rel="noopener" data-g={p.group}>
+                <div class="guide-card-body">
+                    <div class="info-card-top">
+                        <span class="chip">{p.kind}</span>
+                        {p.area && <span class="chip chip-soft">{p.area.replace('/', '·')}</span>}
+                    </div>
+                    <h3>{name(p.title)}</h3>
+                    {hook(p.title) && <div class="info-card-hook">{hook(p.title)}</div>}
+                    <p>{p.summary}</p>
+                    <span class="guide-card-more">글 읽기 →</span>
+                </div>
+            </a>
+        ))}
+    </div>
+
+    <div class="info-cta">
+        <h2>맛집 앞에서 말이 막힐까 걱정되신다면</h2>
+        <p>예약 전화, 알레르기·식단 설명, 와인 고르기까지 — 파리에서의 식사 자리를 한국어로 함께해 드립니다. 비즈니스 접대 자리 통역도 맡고 있어요.</p>
+        <div class="hero-cta-row" style="opacity:1; animation:none; justify-content:center">
+            <a href="/contact" class="btn-primary">견적 요청하기</a>
+            <a href="/france-info" class="btn-ghost">프랑스 여행 정보 보기</a>
+        </div>
+    </div>
+</section>
+<script is:inline>
+(function(){
+  var box = document.getElementById('foodFilters'); if (!box) return;
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    box.querySelectorAll('button').forEach(function(x){ x.classList.toggle('active', x === b); });
+    var g = b.getAttribute('data-g');
+    document.querySelectorAll('.info-card[data-g]').forEach(function(c){
+      c.style.display = !g || c.getAttribute('data-g') === g ? '' : 'none';
+    });
+  });
+})();
+</script>
+</Site>

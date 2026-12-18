@@ -1,9 +1,9 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { T, LANGS, type Lang } from '../../i18n/intl';
+import { T, LANGS, SERVICE_LANGS, type Lang } from '../../i18n/intl';
 
 export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
+  return SERVICE_LANGS.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const t = T[lang];

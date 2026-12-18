@@ -9,6 +9,8 @@ const onVip = isPath('/vip-guiding');
 const onVersailles = isPath('/versailles');
 const onFaq = isPath('/faq');
 const onContact = isPath('/contact');
+const onFood = isPath('/paris-food');
+const onInfo = isPath('/france-info');
 const onAnyService = onServices || onInterpretation || onVip || onVersailles;
 ---
 <header class="topbar" id="topbar">
@@ -36,7 +38,8 @@ const onAnyService = onServices || onInterpretation || onVip || onVersailles;
         <a href="/versailles" aria-current={onVersailles ? 'page' : null}>베르사유</a>
       </div>
     </span>
-    <a href="/vip-guiding" aria-current={onVip ? 'page' : null}>VIP 맞춤 가이딩</a>
+    <a href="/paris-food" aria-current={onFood ? 'page' : null}>파리 맛집</a>
+    <a href="/france-info" aria-current={onInfo ? 'page' : null}>프랑스 여행 정보</a>
     <a href="/versailles" aria-current={onVersailles ? 'page' : null}>베르사유</a>
     <a href="/faq" aria-current={onFaq ? 'page' : null}>FAQ</a>
     <a href="/contact" class="cta-mini" aria-current={onContact ? 'page' : null}>견적 요청</a>

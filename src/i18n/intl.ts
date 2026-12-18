@@ -1,6 +1,9 @@
 // 외국어판(영어·불어·스페인어) 문구. 한국어판은 기존 페이지 그대로.
 export const LANGS = ['en', 'fr', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
+// 통역·여행 상품을 파는 언어. 스페인어판은 소개 글(가이드)만 둔다.
+export const SERVICE_LANGS: readonly Lang[] = ['en', 'fr'];
+export const hasServices = (l: Lang) => SERVICE_LANGS.includes(l);
 
 export const LANG_LABEL: Record<Lang | 'ko', string> = {
   ko: '한국어',
@@ -89,7 +92,7 @@ export const T: Record<Lang, IntlText> = {
     },
     home: {
       title: "Trait d'Union Séoul — Tailor-made trips to Korea, with an interpreter at your side",
-      description: 'Itinerary design, interpreting and accompaniment in Korea for English, French and Spanish speakers: sightseeing, food, culture and medical or aesthetic care.',
+      description: 'Itinerary design, interpreting and accompaniment in Korea for English and French speakers: sightseeing, food, culture and medical or aesthetic care.',
       eyebrow: 'Séoul · Paris · Trait d’Union',
       h1a: 'Korea, ',
       h1b: 'without the language barrier.',
@@ -115,7 +118,7 @@ export const T: Record<Lang, IntlText> = {
         name: 'Tailor-made trips to Korea',
         sub: 'Itinerary · interpreting · accompaniment',
         desc: 'Seoul’s palaces and alleys, Busan’s coast, Gyeongju’s temples, Jeonju’s food — we build a trip that fits your pace and interests, and an interpreter can go with you wherever the language gets in the way.',
-        features: ['Day-by-day itinerary built around you', 'Interpreter-companion in English, French or Spanish', 'Help with bookings, transport and apps', 'Cultural keys: etiquette, food, history'],
+        features: ['Day-by-day itinerary built around you', 'Interpreter-companion in English or French', 'Help with bookings, transport and apps', 'Cultural keys: etiquette, food, history'],
       },
       forWhom: 'Who it is for',
       forWhomList: [
@@ -217,7 +220,7 @@ export const T: Record<Lang, IntlText> = {
     quote: 'On request', more: 'Learn more', ask: 'Get a quote',
     faqTitle: 'Frequently asked questions',
     faq: [
-      { q: 'Which languages do you work in?', a: 'Korean with English, French or Spanish. Write to us in whichever language you prefer.' },
+      { q: 'Which languages do you work in?', a: 'Korean with French or English, in both directions. Write to us in whichever language you prefer.' },
       { q: 'Do you sell package tours?', a: 'No. We design your itinerary and accompany you; flights, hotels and tickets are booked in your name and paid by you directly, so you keep full control.' },
       { q: 'Can you recommend a clinic?', a: 'No. We do not refer patients or take commissions from clinics. You choose your clinic; we make sure you can communicate clearly with it.' },
       { q: 'How far in advance should I contact you?', a: 'Ideally 4–8 weeks before your trip, especially for spring (cherry blossoms) and autumn, and if you need an interpreter on specific dates.' },
@@ -387,7 +390,7 @@ export const T: Record<Lang, IntlText> = {
     quote: 'Sur devis', more: 'En savoir plus', ask: 'Demander un devis',
     faqTitle: 'Questions fréquentes',
     faq: [
-      { q: 'Dans quelles langues travaillez-vous ?', a: 'Le coréen avec le français, l’anglais ou l’espagnol. Écrivez-nous dans la langue de votre choix.' },
+      { q: 'Dans quelles langues travaillez-vous ?', a: 'Le coréen avec le français ou l’anglais, dans les deux sens. Écrivez-nous dans la langue de votre choix.' },
       { q: 'Vendez-vous des voyages à forfait ?', a: 'Non. Nous concevons votre itinéraire et vous accompagnons ; vols, hôtels et billets sont réservés à votre nom et réglés directement par vous.' },
       { q: 'Pouvez-vous me recommander une clinique ?', a: 'Non. Nous n’orientons pas de patients et ne touchons aucune commission. Vous choisissez votre clinique ; nous veillons à ce que vous puissiez communiquer clairement avec elle.' },
       { q: 'Combien de temps à l’avance faut-il vous contacter ?', a: 'Idéalement 4 à 8 semaines avant le départ, surtout au printemps (cerisiers en fleurs) et en automne, ou si vous avez besoin d’un interprète à des dates précises.' },
@@ -416,26 +419,26 @@ export const T: Record<Lang, IntlText> = {
   es: {
     nav: { home: 'Inicio', korea: 'Viajes a Corea', medical: 'Turismo médico', guides: 'Guías de viaje', contact: 'Contacto', quote: 'Pedir presupuesto' },
     footer: {
-      tagline: 'Viajes a medida a Corea, con intérprete y acompañamiento — de un equipo con 25 años de experiencia en interpretación coreano-francés.',
-      services: 'Servicios', info: 'Información',
+      tagline: 'Guías para viajar por Corea, escritas a partir de fuentes coreanas — por un equipo con 25 años de experiencia entre Corea y Francia.',
+      services: 'Guías', info: 'Información',
       credit: 'Fotos: Wikimedia Commons — Brady Bellini (CC0), Basile Morin, kallerna, Christian Bolz (CC BY-SA 4.0), IR Studio (KOGL Type 1).',
     },
     home: {
-      title: "Trait d'Union Séoul — Viajes a medida a Corea, con un intérprete a tu lado",
-      description: 'Diseño de itinerarios, interpretación y acompañamiento en Corea para viajeros de habla hispana: turismo, gastronomía, cultura y tratamientos médicos o estéticos.',
+      title: "Trait d'Union Séoul — Guías para viajar por Corea",
+      description: 'Guías prácticas para viajar por Corea escritas a partir de fuentes coreanas: qué comer, adónde ir, cómo moverse y lo que saben los locales.',
       eyebrow: 'Séoul · Paris · Trait d’Union',
       h1a: 'Corea, ',
-      h1b: 'sin la barrera del idioma.',
-      lede: 'Diseñamos tu viaje a Corea según lo que quieras ver, probar y vivir — y cuando lo necesites, un intérprete profesional te acompaña: en el palacio, en el mercado o en la clínica.',
-      ctaPrimary: 'Pedir presupuesto',
-      ctaGhost: 'Ver los servicios',
+      h1b: 'contada desde dentro.',
+      lede: 'Guías prácticas escritas a partir de fuentes coreanas — prensa local, blogs y programas de cocina — para descubrir lo que comen, visitan y saben los propios coreanos.',
+      ctaPrimary: 'Ver las guías',
+      ctaGhost: 'Comida coreana',
       servicesTitle: 'Nuestros servicios',
       servicesIntro: 'Dos maneras de viajar por Corea con alguien que habla tu idioma y el coreano.',
       aboutEyebrow: 'Quiénes somos',
       aboutTitle: 'Un guion entre dos culturas.',
       about: [
         '“Trait d’union” significa guion en francés: la pequeña línea que une dos palabras. Desde hace 25 años somos esa línea entre el coreano y el francés: interpretación para el Ayuntamiento de París, el Ministerio de Sanidad, los tribunales y hospitales de París, y para empresas como LVMH, Air France, Veolia o Kia France.',
-        'Nuestra responsable tiene además la licencia oficial de guía del Estado francés, quince años de experiencia en los museos de París, y ha creado las audioguías en coreano del Louvre, la Orangerie y Versalles. Hoy ponemos el mismo cuidado al servicio de quienes hacen el camino inverso: hacia Corea.',
+        'Nuestra responsable tiene además la licencia oficial de guía del Estado francés, quince años de experiencia en los museos de París, y ha creado las audioguías en coreano del Louvre, la Orangerie y Versalles. Hoy compartimos en estas guías lo que sabemos de Corea, con el mismo cuidado.',
       ],
       guidesTitle: 'Guías de viaje por Corea',
       guidesIntro: 'Guías prácticas y detalladas, escritas a partir de fuentes coreanas: cómo llegar, qué comer, dónde dormir, lo que saben los locales.',

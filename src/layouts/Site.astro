@@ -3,10 +3,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import IntlHeader from '../components/IntlHeader.astro';
 import IntlFooter from '../components/IntlFooter.astro';
-import { LANGS, OG_LOCALE, type Lang } from '../i18n/intl';
+import { LANGS, SERVICE_LANGS, OG_LOCALE, type Lang } from '../i18n/intl';
 import '../styles/global.css';
 
-type Page = 'home' | 'korea' | 'medical' | 'guides';
+type Page = 'home' | 'korea' | 'medical' | 'guides' | 'food' | 'interpreter';
 interface Props {
   title: string;
   description: string;
@@ -24,7 +24,7 @@ const ogImage = new URL(ogImagePath || (intl ? '/images/seoul/bukchon.jpg' : '/i
 const pagePath = (l: string) => (page === 'home' ? `/${l}/` : `/${l}/${page}/`);
 const alternates = intl
   ? [
-      ...LANGS.map((l) => ({ hreflang: l, href: new URL(pagePath(l), SITE_URL).href })),
+      ...(['korea', 'medical', 'interpreter'].includes(page) ? SERVICE_LANGS : LANGS).map((l) => ({ hreflang: l, href: new URL(pagePath(l), SITE_URL).href })),
       ...(page === 'home' ? [{ hreflang: 'ko', href: SITE_URL + '/' }] : []),
       { hreflang: 'x-default', href: new URL(pagePath('en'), SITE_URL).href },
     ]

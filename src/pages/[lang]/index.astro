@@ -1,6 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { T, LANGS, type Lang } from '../../i18n/intl';
+import { T, LANGS, hasServices, type Lang } from '../../i18n/intl';
 import { getBlogPosts } from '../../lib/blogFeed';
 
 export function getStaticPaths() {
@@ -10,6 +10,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = T[lang];
 const base = `/${lang}`;
+const svc = hasServices(lang);
 const posts = (await getBlogPosts()).slice(0, 6);
 const cards = [
   { ...t.korea.card, href: `${base}/korea/`, img: 'svc-img-bukchon', num: '01' },
@@ -27,8 +28,8 @@ const cards = [
         </h1>
         <p class="lede">{t.home.lede}</p>
         <div class="hero-cta-row">
-            <a href="#contact" class="btn-primary">{t.home.ctaPrimary}</a>
-            <a href="#services" class="btn-ghost">{t.home.ctaGhost}</a>
+            <a href={svc ? '#contact' : `${base}/guides/`} class="btn-primary">{t.home.ctaPrimary}</a>
+            <a href={svc ? '#services' : `${base}/food/`} class="btn-ghost">{t.home.ctaGhost}</a>
         </div>
     </div>
     <div class="hero-art hero-art-seoul">
@@ -37,6 +38,7 @@ const cards = [
     </div>
 </section>
 
+{svc && (
 <section class="services" id="services">
     <div class="services-head reveal">
         <div class="section-eyebrow" style="justify-content:center; display:inline-flex">Services</div>
@@ -79,6 +81,7 @@ const cards = [
         )}
     </div>
 </section>
+)}
 
 <section class="about">
     <div class="about-inner" style="max-width:860px; margin:0 auto;">
@@ -115,6 +118,7 @@ const cards = [
 </section>
 )}
 
+{svc && (<>
 <section class="faq-intl">
     <div class="services-head reveal">
         <h2>{t.faqTitle}</h2>
@@ -178,5 +182,6 @@ const cards = [
         </form>
     </div>
 </section>
+</>)}
 
 </Site>

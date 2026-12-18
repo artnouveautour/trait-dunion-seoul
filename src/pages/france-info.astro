@@ -1,0 +1,75 @@
+---
+import Site from '../layouts/Site.astro';
+import { POSTS, TISTORY } from '../data/tistory';
+
+const SECTIONS = [
+  {
+    key: '파리 여행 정보', id: 'paris', eyebrow: 'Paris pratique', title: '파리 여행 실전 정보',
+    intro: '교통 요금, 미술관 예약, 뮤지엄 패스, 약국 쇼핑처럼 도착 첫날부터 필요한 것들입니다. 예약 화면은 자주 바뀌니 출발 직전에 공식 누리집에서 한 번 더 확인하세요.',
+  },
+  {
+    key: '와인', id: 'wine', eyebrow: 'Vins de France', title: '프랑스 와인, 마트에서 고르기',
+    intro: '파리 마트 와인 코너에서 10~20유로로 실패 없이 고르는 법입니다. 산지별로 맛과 가격, 어울리는 음식, 라벨 읽는 법을 한 병씩 정리했어요. 길잡이 글부터 읽으시면 편합니다.',
+  },
+  {
+    key: '베르사유 궁전 투어', id: 'versailles', eyebrow: 'Versailles', title: '베르사유 궁전',
+    intro: '파리에서 베르사유까지 가는 길, 공식 누리집 예약, 무료입장 조건, 자주 받는 질문을 모았습니다. 궁전 안 동선과 해설은 베르사유 페이지에서 따로 안내합니다.',
+  },
+  {
+    key: '예술사', id: 'art', eyebrow: 'Histoire de l’art', title: '미술관 가기 전에 읽는 미술사',
+    intro: '오르세와 오랑주리에서 만나는 인상주의와 후기 인상주의 화가들의 삶과 작품 이야기입니다. 그림 앞에 서기 전에 한 편씩 읽어 두면 보이는 것이 달라집니다.',
+  },
+];
+const list = SECTIONS.map((s) => {
+  const items = POSTS.filter((p) => p.cat === s.key);
+  if (s.id === 'wine') items.sort((a, b) => (a.id === 74 ? -1 : b.id === 74 ? 1 : a.id - b.id));
+  return { ...s, items };
+});
+const food = POSTS.filter((p) => p.cat === '맛집 탐방').length;
+const clean = (t: string) => t.replace(/^\[[^\]]+\]\s*/, '');
+---
+<Site
+  title="프랑스 여행 정보 — 파리 교통·미술관 예약·와인·베르사유 | Trait d'Union Séoul"
+  description="파리 교통 요금, 루브르·오르세 예약, 뮤지엄 패스, 마트 와인 고르는 법, 베르사유 가는 법, 인상주의 화가 이야기까지. 파리 현지 공인 가이드가 정리한 프랑스 여행 정보."
+>
+<section class="guides-page info-page">
+    <div class="services-head">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">France · Guide pratique</div>
+        <h1>프랑스 <span class="it">여행 정보</span></h1>
+        <p>15년간 파리 미술관에서 한국어 해설을 해 온 프랑스 공인 가이드가 손님들께 가장 많이 받은 질문을 글로 정리했습니다. 각 글은 블로그 「프랑스 여행의 모든 것」에서 열립니다.</p>
+        <div class="info-jump">
+            {list.map((s) => <a href={`#${s.id}`}>{s.title} <small>{s.items.length}</small></a>)}
+            <a href="/paris-food">파리 맛집 <small>{food}</small></a>
+        </div>
+    </div>
+
+    {list.map((s) => (
+        <div class="info-section" id={s.id}>
+            <div class="section-eyebrow">{s.eyebrow}</div>
+            <h2>{s.title}</h2>
+            <p class="info-section-intro">{s.intro}</p>
+            <div class="guide-grid">
+                {s.items.map((p) => (
+                    <a class="guide-card info-card" href={`${TISTORY}/${p.id}`} target="_blank" rel="noopener">
+                        <div class="guide-card-body">
+                            {s.id === 'wine' && p.id === 74 && <div class="info-card-top"><span class="chip">길잡이</span></div>}
+                            <h3>{clean(p.title)}</h3>
+                            <p>{p.summary}</p>
+                            <span class="guide-card-more">글 읽기 →</span>
+                        </div>
+                    </a>
+                ))}
+            </div>
+        </div>
+    ))}
+
+    <div class="info-cta">
+        <h2>읽는 것만으로 부족하다면</h2>
+        <p>루브르·오르세 큐레이션 동행, 베르사유 궁전 투어, 비즈니스 통역까지 — 파리에서 직접 함께해 드립니다.</p>
+        <div class="hero-cta-row" style="opacity:1; animation:none; justify-content:center">
+            <a href="/services" class="btn-primary">서비스 보기</a>
+            <a href="/paris-food" class="btn-ghost">파리 맛집 보기</a>
+        </div>
+    </div>
+</section>
+</Site>

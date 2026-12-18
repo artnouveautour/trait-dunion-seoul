@@ -1,10 +1,12 @@
 ---
-import { T, type Lang } from '../i18n/intl';
+import { X } from '../i18n/extra';
+import { T, hasServices, type Lang } from '../i18n/intl';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
 const base = `/${lang}`;
+const svc = hasServices(lang);
 ---
 <footer>
     <div class="footer-inner">
@@ -26,14 +28,16 @@ const base = `/${lang}`;
             </div>
             <div class="footer-col">
                 <h4>{t.footer.services}</h4>
-                <a href={`${base}/korea/`}>{t.nav.korea}</a>
-                <a href={`${base}/medical/`}>{t.nav.medical}</a>
+                {svc && <a href={`${base}/korea/`}>{t.nav.korea}</a>}
+                {svc && <a href={`${base}/interpreter/`}>{X[lang].nav.interpreter}</a>}
+                <a href={`${base}/food/`}>{X[lang].nav.food}</a>
+                {svc && <a href={`${base}/medical/`}>{t.nav.medical}</a>}
                 <a href={`${base}/guides/`}>{t.nav.guides}</a>
             </div>
             <div class="footer-col">
                 <h4>{t.nav.contact}</h4>
                 <a href="mailto:contact@traitdunionseoul.com">contact@traitdunionseoul.com</a>
-                <a href={`${base}/#contact`}>{t.nav.quote}</a>
+                {svc && <a href={`${base}/#contact`}>{t.nav.quote}</a>}
                 <a href="https://www.instagram.com/traitdunionseoul/" target="_blank" rel="noopener">Instagram @traitdunionseoul</a>
                 <a href="https://koreaallin.blogspot.com/" target="_blank" rel="noopener">Korea All In — blog</a>
                 <p style="margin-top:0.6rem">한국어 · English · Français · Español</p>

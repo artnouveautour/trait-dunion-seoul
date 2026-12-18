@@ -1,0 +1,65 @@
+---
+import Site from '../../layouts/Site.astro';
+import { LANGS, hasServices, type Lang } from '../../i18n/intl';
+import { X, FOOD_LABELS } from '../../i18n/extra';
+import { getBlogPosts } from '../../lib/blogFeed';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const f = X[lang].food;
+const base = `/${lang}`;
+const svc = hasServices(lang);
+const posts = (await getBlogPosts()).filter((p) => p.labels.some((l) => FOOD_LABELS.includes(l)));
+---
+<Site title={f.title} description={f.description} lang={lang} page="food">
+<section class="guides-page info-page">
+    <div class="services-head">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">{f.eyebrow}</div>
+        <h1>{f.h1a}<span class="it">{f.h1b}</span></h1>
+        <p>{f.intro}</p>
+    </div>
+
+    <div class="info-tips">
+        {f.tips.map((t) => (
+            <div class="info-tip">
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+            </div>
+        ))}
+    </div>
+
+    <div class="info-section">
+        <h2>{f.listTitle}</h2>
+        <p class="info-section-intro">{f.listIntro}</p>
+        {posts.length === 0 ? (
+            <p>{f.empty} <a href="https://koreaallin.blogspot.com/">Korea All In</a></p>
+        ) : (
+            <div class="guide-grid">
+                {posts.map((p) => (
+                    <a class="guide-card" href={p.url} target="_blank" rel="noopener" lang="en">
+                        {p.image && <img src={p.image} alt="" loading="lazy" referrerpolicy="no-referrer" />}
+                        <div class="guide-card-body">
+                            <div class="guide-card-label">{p.labels.slice(0, 2).join(' · ')}</div>
+                            <h3>{p.title}</h3>
+                            <p>{p.excerpt}</p>
+                            <span class="guide-card-more">{f.read} →</span>
+                        </div>
+                    </a>
+                ))}
+            </div>
+        )}
+        <p style="text-align:center; margin-top:2.5rem"><a class="btn-ghost" href="https://koreaallin.blogspot.com/search/label/Food" target="_blank" rel="noopener">{f.all}</a></p>
+    </div>
+
+    <div class="info-cta">
+        <h2>{f.ctaTitle}</h2>
+        <p>{f.ctaBody}</p>
+        <div class="hero-cta-row" style="opacity:1; animation:none; justify-content:center">
+            <a href={svc ? `${base}/#contact` : `${base}/guides/`} class="btn-primary">{f.ctaPrimary}</a>
+            <a href={svc ? `${base}/interpreter/` : 'https://koreaallin.blogspot.com/'} class="btn-ghost" target={svc ? undefined : '_blank'} rel={svc ? undefined : 'noopener'}>{f.ctaGhost}</a>
+        </div>
+    </div>
+</section>
+</Site>

@@ -1,11 +1,16 @@
 ---
-import { T, LANGS, LANG_LABEL, type Lang } from '../i18n/intl';
+import { T, LANGS, LANG_LABEL, hasServices, type Lang } from '../i18n/intl';
+import { X } from '../i18n/extra';
 
-interface Props { lang: Lang; page: 'home' | 'korea' | 'medical' | 'guides' }
+interface Props { lang: Lang; page: 'home' | 'korea' | 'medical' | 'guides' | 'food' | 'interpreter' }
 const { lang, page } = Astro.props;
 const t = T[lang].nav;
+const x = X[lang].nav;
 const base = `/${lang}`;
-const path = (l: string, p: string) => (p === 'home' ? `/${l}/` : `/${l}/${p}/`);
+const svc = hasServices(lang);
+const SVC_PAGES = ['korea', 'medical', 'interpreter'];
+// 스페인어판에 없는 상품 페이지에서 ES 를 누르면 스페인어 첫 화면으로
+const path = (l: string, p: string) => (p === 'home' || (!hasServices(l as Lang) && SVC_PAGES.includes(p)) ? `/${l}/` : `/${l}/${p}/`);
 ---
 <header class="topbar" id="topbar">
   <a href={`${base}/`} class="brand" style="display:flex; align-items:center; gap:0.8rem; text-decoration:none; color:var(--ink);">
@@ -21,10 +26,12 @@ const path = (l: string, p: string) => (p === 'home' ? `/${l}/` : `/${l}/${p}/`)
     </div>
   </a>
   <nav>
-    <a href={`${base}/korea/`} aria-current={page === 'korea' ? 'page' : null}>{t.korea}</a>
-    <a href={`${base}/medical/`} aria-current={page === 'medical' ? 'page' : null}>{t.medical}</a>
+    {svc && <a href={`${base}/korea/`} aria-current={page === 'korea' ? 'page' : null}>{t.korea}</a>}
+    {svc && <a href={`${base}/interpreter/`} aria-current={page === 'interpreter' ? 'page' : null}>{x.interpreter}</a>}
+    <a href={`${base}/food/`} aria-current={page === 'food' ? 'page' : null}>{x.food}</a>
     <a href={`${base}/guides/`} aria-current={page === 'guides' ? 'page' : null}>{t.guides}</a>
-    <a href={`${base}/#contact`} class="cta-mini">{t.quote}</a>
+    {svc && <a href={`${base}/medical/`} aria-current={page === 'medical' ? 'page' : null}>{t.medical}</a>}
+    {svc && <a href={`${base}/#contact`} class="cta-mini">{t.quote}</a>}
     <span class="lang-switch" aria-label="Language">
       <a href="/" hreflang="ko" lang="ko">KO</a>
       {LANGS.map((l) => (

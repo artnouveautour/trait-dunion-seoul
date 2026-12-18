@@ -2465,3 +2465,358 @@ em { font-style: normal; font-weight: 700; color: var(--gold); }
     .med-area { grid-template-columns:1fr; gap:1rem; }
     .med-area.rev img { order:0; }
 }
+
+/* ═════════════════════════════════════════════════════════════
+   2026-12 LIGHT REFRESH — 밝은 바탕, 꽉 찬 사진, 따뜻한 포인트색
+   아래 규칙이 위의 옛 스타일을 덮는다. 되돌리려면 이 블록만 지운다.
+   ═════════════════════════════════════════════════════════════ */
+:root {
+    --ink: #18223a;
+    --ink-soft: #4a5470;
+    --sage: #5b8def;          /* 하늘색 */
+    --sage-deep: #2a62c9;     /* 파리 블루 — 옛 세이지 자리 */
+    --gold: #e8743f;          /* 살구빛 테라코타 — 옛 금색 자리 */
+    --accent: #e8743f;
+    --accent-deep: #cf5a26;
+    --ivory: #fff8f1;
+    --ivory-warm: #fdeee2;
+    --paper: #ffffff;
+    --sky-tint: #eef4ff;
+    --peach-tint: #fff4ec;
+    --rule: rgba(24, 34, 58, 0.08);
+    --rule-strong: rgba(24, 34, 58, 0.18);
+    --radius: 18px;
+    --shadow-soft: 0 10px 30px rgba(24, 34, 58, 0.08);
+    --shadow-lift: 0 24px 60px rgba(24, 34, 58, 0.14);
+}
+
+body { background: var(--paper); color: var(--ink); }
+
+/* 사진 — 세피아·채도 낮춤 걷어내고 밝게 */
+.hero-art-frame, .hero-art-frame-2, .svc-img, .feature-art,
+[class*="-img"], [class*="-photo"] { filter: none !important; }
+.svc-img::after { background: none; }
+
+/* 상단바 — 흰 유리 */
+.topbar { background: rgba(255, 255, 255, 0.82); border-bottom-color: var(--rule); }
+.topbar nav a { letter-spacing: 0.04em; text-transform: none; font-weight: 500; font-size: 0.9rem; }
+.topbar nav a:hover { color: var(--accent); }
+.cta-mini { background: var(--accent) !important; border-radius: 999px; letter-spacing: 0.04em !important; }
+.cta-mini:hover { background: var(--accent-deep) !important; }
+
+/* 버튼 — 둥근 알약 */
+.btn-primary, .btn-ghost, .b2b-cta, .feature-cta, .form-submit, .bo-submit {
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.btn-primary, .b2b-cta, .form-submit, .bo-submit {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(232, 116, 63, 0.32);
+}
+.btn-primary:hover, .b2b-cta:hover, .form-submit:hover, .bo-submit:hover {
+    background: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.btn-ghost { background: rgba(255,255,255,0.85); border-color: var(--rule-strong); }
+.btn-ghost:hover { border-color: var(--ink); background: #fff; }
+
+/* 작은 영문 머리글 — 자간 줄이고 색 입히기 */
+.hero-eyebrow, .section-eyebrow, .feature-eyebrow {
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: var(--sage-deep);
+}
+.hero-eyebrow::before, .section-eyebrow::before { background: var(--accent); width: 28px; height: 2px; }
+
+/* 제목 — 굵게 */
+.hero h1, .about h2, .feature h2, .services-head h2, section h2 { font-weight: 700; letter-spacing: -0.02em; }
+.hero h1 .accent, .about h2 .it, .services-head h2 .it, h2 .it { color: var(--accent); font-weight: 700; }
+
+/* HERO — 화면 가득 밝은 파리 사진 */
+.hero {
+    min-height: 92vh;
+    background:
+        linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 38%, rgba(255,255,255,0.15) 68%, rgba(255,255,255,0) 100%),
+        url('https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=2000&q=80') center right / cover no-repeat;
+}
+.hero:has(.hero-art-seoul) {
+    background:
+        linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 38%, rgba(255,255,255,0.15) 68%, rgba(255,255,255,0) 100%),
+        url('/images/seoul/palace.jpg') center right / cover no-repeat;
+}
+.hero::before { display: none; }
+.hero h1 { color: var(--ink); }
+.hero h1 .ko { color: var(--ink-soft); font-weight: 400; }
+.hero p.lede { color: var(--ink-soft); font-weight: 400; }
+.hero-art { display: flex; align-items: flex-end; justify-content: flex-end; }
+.hero-art-frame, .hero-art-frame-2 { display: none; }
+.hero-art-quote {
+    position: static;
+    max-width: 320px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+}
+.hero-art-quote small { color: var(--accent); letter-spacing: 0.12em; }
+
+/* STATS — 어두운 띠 → 밝은 살구빛 */
+.stats { background: var(--peach-tint); color: var(--ink); border-top: none; }
+.stat-item { border-right-color: rgba(24, 34, 58, 0.08); }
+.stat-num { color: var(--ink); font-weight: 700; }
+.stat-num .plus { color: var(--accent); }
+.stat-label { color: var(--ink-soft); letter-spacing: 0.08em; font-weight: 500; }
+
+/* 카드 — 둥글게, 그림자 */
+.service-card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    background: #fff;
+}
+.service-card:hover { box-shadow: var(--shadow-lift); }
+.svc-img { height: 240px; }
+.svc-num { color: var(--accent); }
+.svc-price { color: var(--ink); font-weight: 700; }
+
+/* 이미지·박스 모서리 */
+.feature-art { border-radius: var(--radius); box-shadow: var(--shadow-lift); }
+.feature-art::before { display: none; }
+.form input, .form select, .form textarea { border-radius: 10px; }
+.channel-btn, .time-slot { border-radius: 12px; }
+.time-slot.selected { background: var(--accent); border-color: var(--accent); }
+.guide-filters button { border-radius: 999px; }
+.guide-filters button.active { background: var(--accent); border-color: var(--accent); }
+
+/* FEATURE(베르사유 등) — 남색 → 하늘빛 밝은 띠 */
+.feature { background: var(--sky-tint); color: var(--ink); }
+.feature::before { color: rgba(42, 98, 201, 0.06); }
+.feature h2 { color: var(--ink); }
+.feature h2 .it { color: var(--accent); }
+.feature p { color: var(--ink-soft); }
+.feature-eyebrow { color: var(--sage-deep); }
+.feature-detail { border-top-color: rgba(24, 34, 58, 0.1); }
+.feature-detail li { border-bottom-color: rgba(24, 34, 58, 0.08); }
+.feature-detail li span:first-child { color: var(--accent); }
+.feature-detail li span:last-child { color: var(--ink-soft); }
+.feature-cta { background: var(--accent); color: #fff; }
+.feature-cta:hover { background: var(--accent-deep); color: #fff; }
+
+.process-step:hover .step-num { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* FOOTER — 남색 → 따뜻한 모래빛 */
+footer { background: var(--ivory); color: var(--ink); border-top: 1px solid var(--rule); }
+.footer-top { border-bottom-color: var(--rule); }
+.footer-brand small, .footer-col h4 { color: var(--accent); }
+.footer-tagline { color: var(--ink-soft); }
+.footer-col p, .footer-col a { color: var(--ink-soft); }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { color: rgba(24, 34, 58, 0.5); }
+footer a { color: inherit; }
+
+@media (max-width: 980px) {
+    .hero {
+        background:
+            linear-gradient(180deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.55) 100%),
+            url('https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=1200&q=80') center / cover no-repeat;
+    }
+    .hero:has(.hero-art-seoul) {
+        background:
+            linear-gradient(180deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.55) 100%),
+            url('/images/seoul/palace.jpg') center / cover no-repeat;
+    }
+    .hero-art { height: auto; min-height: 0; justify-content: flex-start; }
+}
+/* 밝은 바닥글에서 흐려진 글씨 바로잡기 */
+footer a[style], footer [style*="245,240,232"], footer [style*="245, 240, 232"] { color: var(--ink-soft) !important; }
+.footer-bottom, .footer-credit { color: rgba(24, 34, 58, 0.6); }
+.topbar nav .lang-switch a { color: rgba(24, 34, 58, 0.7); }
+.topbar nav .lang-switch a[aria-current="true"] { border-bottom-color: var(--accent); }
+
+@media (min-width: 981px) { .hero { grid-template-columns: 1.1fr 0.9fr; } }
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; min-height: 0; } }
+
+/* ── 2차 손질 ───────────────────────────────────────────── */
+/* 글이 흐릿하게 오래 떠 있지 않게 — 나타나는 효과를 짧고 가볍게 */
+.reveal { transform: translateY(14px); transition: opacity 0.55s ease-out, transform 0.55s ease-out; }
+.hero-eyebrow, .hero h1, .hero p.lede, .hero-cta-row, .hero-art { animation-duration: 0.6s !important; animation-delay: 0.05s !important; }
+
+/* 안쪽 페이지 머리에 따뜻한 빛 — 흰 바탕만 덩그러니 있지 않게 */
+body {
+    background:
+        radial-gradient(1100px 520px at 85% -120px, rgba(91, 141, 239, 0.13), transparent 70%),
+        radial-gradient(900px 480px at 5% -80px, rgba(232, 116, 63, 0.12), transparent 70%),
+        #fff;
+    background-repeat: no-repeat;
+}
+
+/* 제목 강조어는 어디서나 살구빛 */
+h1 .it, h2 .it, h1 .accent, .svc-title-fr { color: var(--accent) !important; }
+.svc-title-fr { font-weight: 600 !important; font-size: 0.95rem !important; letter-spacing: 0.02em; }
+
+/* 섹션 제목 크게·굵게 */
+.services-head h2, .faq-head h2, .testimonials-head h2, .process-head h2,
+.b2b-text h2, .contact-left h2, .booking-section h2, .about h2 {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* 서비스 상세 페이지 — 큰 사진, 둥근 카드 */
+.service-page .service-card { border: none; border-radius: 24px; box-shadow: var(--shadow-soft); overflow: hidden; }
+.service-page .svc-img { height: 420px; }
+.service-page .svc-body { padding: 3rem 3rem 3.2rem; }
+.svc-title { font-weight: 700; letter-spacing: -0.02em; }
+.svc-features li::before { color: var(--accent); }
+
+/* FAQ — 줄 대신 떠 있는 카드 */
+.faq-item {
+    border-bottom: none;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(24, 34, 58, 0.06);
+    margin-bottom: 0.9rem;
+    padding: 0 1.6rem;
+    transition: box-shadow 0.3s;
+}
+.faq-item:hover, .faq-item.open { box-shadow: 0 12px 32px rgba(24, 34, 58, 0.1); }
+.faq-q-text { font-size: 1.12rem; font-weight: 600; }
+.faq-question:hover { color: var(--accent); }
+.faq-toggle-icon { color: var(--accent); }
+.faq-answer-inner em { color: var(--accent-deep); font-style: normal; }
+
+/* 숫자 띠 숫자에 포인트 */
+.stat-num { font-size: 3.2rem; letter-spacing: -0.03em; }
+
+/* 머리말 상단바 — 로고 부제 */
+.brand-sub { color: var(--accent); }
+
+/* 링크 밑줄 대신 색 */
+.svc-link, .svc-toggle { color: var(--accent) !important; font-weight: 600; }
+
+/* ── 3차: 더 밝고 선명하게 ─────────────────────────────── */
+/* 첫 화면 사진을 따로 한 겹으로 떼어 채도·대비를 올리고, 흰 막은 글씨 쪽만 */
+.hero { background: #fff !important; isolation: isolate; overflow: hidden; }
+.hero::before {
+    display: block !important;
+    content: '';
+    position: absolute;
+    inset: 0;
+    top: 0; right: 0; width: auto; height: auto;
+    opacity: 1;
+    background: url('/images/paris/eiffel-blue.jpg') center / cover no-repeat;
+    filter: saturate(1.15) contrast(1.04) brightness(1.04);
+    z-index: -2;
+}
+.hero:has(.hero-art-seoul)::before {
+    background-image: url('/images/seoul/palace.jpg');
+    filter: saturate(1.35) contrast(1.08) brightness(1.06);
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 62%);
+    z-index: -1;
+    pointer-events: none;
+}
+@media (max-width: 980px) {
+    .hero::before { background-position: center; }
+    .hero::after { background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.88) 55%, rgba(255,255,255,0.2) 100%); }
+}
+
+/* 색 띠를 또렷하게 — 연한 빛 대신 분명한 색 */
+.stats { background: linear-gradient(120deg, #ffe3cf 0%, #ffd9e0 50%, #dbe8ff 100%); }
+.feature { background: linear-gradient(135deg, #e3eeff 0%, #f2f7ff 60%, #fff1e6 100%); }
+.services { background: linear-gradient(180deg, #fff 0%, #fff7f0 100%); }
+footer { background: linear-gradient(180deg, #fff3e8 0%, #ffe9d9 100%); }
+
+/* 버튼·포인트 색 한 단계 진하고 맑게 */
+:root { --accent: #ff6b35; --accent-deep: #e5531f; --gold: #ff6b35; --sage-deep: #1f6feb; }
+.btn-primary, .b2b-cta, .form-submit, .bo-submit, .cta-mini { box-shadow: 0 10px 26px rgba(255, 107, 53, 0.38); }
+
+/* 사진 카드도 선명하게 */
+.svc-img, .feature-art { filter: saturate(1.25) contrast(1.05) !important; }
+
+@media (min-width: 981px) {
+    .hero::before { left: 36%; }
+    .hero::after { background: linear-gradient(90deg, #fff 0%, #fff 36%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,0) 48%); }
+}
+.hero-credit { position: absolute; right: 12px; bottom: 8px; font-size: 0.65rem; color: rgba(255,255,255,0.85); text-shadow: 0 1px 3px rgba(0,0,0,0.5); z-index: 1; }
+.hero-credit a { color: inherit; }
+
+/* ── 정보 페이지(파리 맛집·프랑스 여행 정보·한국 음식·통역) ── */
+.info-page h1 { font-family: 'Noto Sans KR', sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+.info-page .services-head p { max-width: 46em; margin-left: auto; margin-right: auto; color: var(--ink-soft); line-height: 1.85; }
+.guide-card { border-radius: 18px; overflow: hidden; }
+.guide-card h3 { font-weight: 700; }
+.guide-card-label { color: var(--accent); }
+.guide-card-more { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+.info-card .guide-card-body { padding: 1.5rem 1.6rem 1.6rem; }
+.info-card-top { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.chip { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.22rem 0.65rem; border-radius: 999px; background: #ffe8dc; color: var(--accent-deep); }
+.chip-soft { background: #e8f0ff; color: var(--sage-deep); }
+.info-card-hook { font-size: 0.88rem; font-weight: 600; color: var(--sage-deep); line-height: 1.5; }
+.info-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin: 3rem 0 1rem; }
+.info-tip { background: linear-gradient(135deg, #fff4ec, #fff); border-radius: 18px; padding: 1.5rem 1.6rem; box-shadow: var(--shadow-soft); }
+.info-tip h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); }
+.info-tip p { font-size: 0.9rem; line-height: 1.75; color: var(--ink-soft); margin: 0; }
+.info-jump { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 2rem; }
+.info-jump a { text-decoration: none; color: var(--ink); background: #fff; border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow-soft); }
+.info-jump a small { color: var(--accent); margin-left: 0.25rem; }
+.info-jump a:hover { color: var(--accent); }
+.info-section { margin-top: 5rem; scroll-margin-top: 7rem; }
+.info-section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+.info-section-intro { max-width: 52em; color: var(--ink-soft); line-height: 1.85; }
+.info-cta { margin: 6rem auto 0; max-width: 820px; text-align: center; background: linear-gradient(120deg, #ffe3cf 0%, #ffd9e0 50%, #dbe8ff 100%); border-radius: 28px; padding: 3.2rem 2rem; }
+.info-cta h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; margin-bottom: 0.8rem; }
+.info-cta p { color: var(--ink-soft); line-height: 1.8; max-width: 36em; margin: 0 auto 1.8rem; }
+.info-body { max-width: 52em; }
+.info-body p { color: var(--ink-soft); line-height: 1.9; margin-bottom: 1.1rem; }
+.info-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+.info-list li { position: relative; padding-left: 1.4rem; line-height: 1.7; color: var(--ink-soft); }
+.info-list li::before { content: '●'; position: absolute; left: 0; top: 0.1em; font-size: 0.6rem; color: var(--accent); }
+.info-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+.info-box { background: #fff; border-radius: 20px; padding: 2rem; box-shadow: var(--shadow-soft); }
+.info-box h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+.info-box .info-box-sub { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; }
+.guide-filters button { background: #fff; border-color: var(--rule-strong); font-weight: 600; }
+@media (max-width: 700px) { .info-section { margin-top: 3.5rem; } .info-cta { padding: 2.4rem 1.3rem; border-radius: 22px; } }
+
+/* ── 메뉴: 항목이 늘어도 한 줄, 모바일에도 메뉴가 보이게 ── */
+.topbar nav { gap: 1.5rem; }
+.topbar nav a { white-space: nowrap; }
+@media (max-width: 1250px) and (min-width: 981px) {
+    .topbar { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .topbar nav { gap: 1rem; }
+    .topbar nav a { font-size: 0.82rem; }
+}
+@media (max-width: 980px) {
+    .topbar, .topbar.scrolled { flex-wrap: wrap; padding: 0.7rem 1rem 0.6rem; row-gap: 0.55rem; }
+    .topbar nav {
+        display: flex !important; order: 3; width: 100%;
+        gap: 0.45rem; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .topbar nav::-webkit-scrollbar { display: none; }
+    .topbar nav > a, .topbar nav > .nav-dropdown > a {
+        display: inline-flex !important; flex-shrink: 0;
+        font-size: 0.84rem; padding: 0.4rem 0.85rem !important;
+        border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(24, 34, 58, 0.08);
+    }
+    .topbar nav > .nav-dropdown { display: inline-flex !important; flex-shrink: 0; }
+    .topbar nav .nav-dropdown-menu { display: none !important; }
+    .topbar nav > a[aria-current="page"] { background: #ffe8dc; color: var(--accent-deep); }
+    .topbar nav .lang-switch { flex-shrink: 0; border-left: none; padding-left: 0.3rem; }
+    .topbar + section { padding-top: 10rem !important; }
+}

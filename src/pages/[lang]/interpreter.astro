@@ -1,0 +1,56 @@
+---
+import Site from '../../layouts/Site.astro';
+import { LANGS, SERVICE_LANGS, type Lang } from '../../i18n/intl';
+import { X } from '../../i18n/extra';
+
+export function getStaticPaths() {
+  return SERVICE_LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const i = X[lang].interp!;
+const base = `/${lang}`;
+---
+<Site title={i.title} description={i.description} lang={lang} page="interpreter" ogImagePath="/images/seoul/gangnam.jpg">
+<section class="guides-page info-page">
+    <div class="services-head">
+        <div class="section-eyebrow" style="justify-content:center; display:inline-flex">{i.eyebrow}</div>
+        <h1>{i.h1a}<span class="it">{i.h1b}</span></h1>
+        <p>{i.intro}</p>
+        <div class="hero-cta-row" style="opacity:1; animation:none; justify-content:center; margin-top:2rem">
+            <a href={`${base}/#contact`} class="btn-primary">{i.ctaPrimary}</a>
+        </div>
+    </div>
+
+    <div class="info-two">
+        {i.boxes.map((b) => (
+            <div class="info-box">
+                <h3>{b.title}</h3>
+                <div class="info-box-sub">{b.sub}</div>
+                <p style="color:var(--ink-soft); line-height:1.8">{b.body}</p>
+                <ul class="info-list">{b.points.map((pt) => <li>{pt}</li>)}</ul>
+            </div>
+        ))}
+    </div>
+
+    <div class="info-two">
+        <div class="info-box">
+            <h3>{i.howTitle}</h3>
+            <ol class="info-list info-steps">{i.how.map((s) => <li>{s}</li>)}</ol>
+        </div>
+        <div class="info-box">
+            <h3>{i.whyTitle}</h3>
+            <ul class="info-list">{i.why.map((s) => <li>{s}</li>)}</ul>
+        </div>
+    </div>
+    <p class="info-section-intro" style="margin:2rem auto 0; text-align:center">{i.note}</p>
+
+    <div class="info-cta">
+        <h2>{i.ctaTitle}</h2>
+        <p>{i.ctaBody}</p>
+        <div class="hero-cta-row" style="opacity:1; animation:none; justify-content:center">
+            <a href={`${base}/#contact`} class="btn-primary">{i.ctaPrimary}</a>
+            <a href={`${base}/korea/`} class="btn-ghost">{i.ctaGhost}</a>
+        </div>
+    </div>
+</section>
+</Site>
