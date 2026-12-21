@@ -139,6 +139,8 @@ const jsonLd = JSON.stringify({
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
     reveals.forEach(function (el) { obs.observe(el); });
+    // 안전장치: 관찰이 늦거나 앵커로 바로 내려간 경우에도 내용이 숨지 않게
+    setTimeout(function () { reveals.forEach(function (el) { el.classList.add('in'); }); }, 1800);
   })();
 
   // quote form (mailto fallback) — /contact 페이지에서만 활성
